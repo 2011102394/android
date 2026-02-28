@@ -107,9 +107,16 @@ android {
     }
 }
 
+repositories {
+    flatDir { dirs "${rootDir}/app/libs" }
+}
+
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+
+    // RFID SDK (本地 AAR)
+    implementation(files('libs/DeviceAPI_ver20250612_release.aar'))
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
